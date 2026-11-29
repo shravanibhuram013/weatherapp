@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D House Walkthrough</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #bcdcf5; font-family: system-ui, Arial, sans-serif; }
+    #scene { display: block; width: 100%; height: 100%; }
+
+    #room {
+      position: fixed; top: 16px; left: 16px;
+      background: rgba(0, 0, 0, 0.6); color: #fff;
+      padding: 8px 14px; border-radius: 8px; font-size: 18px;
+    }
+    #topBtn {
+      position: fixed; top: 16px; right: 16px;
+      background: #fff; color: #222; border: 0; border-radius: 8px;
+      padding: 10px 14px; font-size: 16px; cursor: pointer;
+    }
+    #hint {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.5); color: #fff;
+      padding: 6px 14px; border-radius: 8px; font-size: 14px; white-space: nowrap;
+    }
+    #start {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, 0.45); cursor: pointer;
+    }
+    #start div {
+      background: #fff; color: #222; padding: 24px 32px; border-radius: 12px;
+      max-width: 340px; line-height: 1.7; font-size: 16px;
+    }
+    #start h1 { margin: 0 0 8px; font-size: 22px; }
+    #start .go { margin-top: 12px; font-weight: bold; color: #1565c0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="room">Hall</div>
+  <button id="topBtn">Top view (T)</button>
+  <div id="hint">W A S D = walk &nbsp;|&nbsp; Mouse = look &nbsp;|&nbsp; Shift = run &nbsp;|&nbsp; T = top view</div>
+
+  <div id="start">
+    <div>
+      <h1>3D House Walkthrough</h1>
+      W / A / S / D &mdash; walk<br>
+      Mouse &mdash; look around<br>
+      Shift &mdash; run<br>
+      T &mdash; top view (drag the mouse to turn, scroll to zoom)<br>
+      Esc &mdash; free your mouse
+      <div class="go">Click anywhere to start</div>
+    </div>
+  </div>
+
+  <script type="module" src="./house.js"></script>
+</body>
+</html>
